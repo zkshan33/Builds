@@ -85,6 +85,11 @@ footer span{color:var(--accent-glow);}
 
 /* VIDEO MODAL */
 .media-card.video{cursor:pointer;}
+.media-card.video.has-thumb{background-size:cover;background-position:center;background-repeat:no-repeat;}
+.media-card.video.has-thumb::before{content:'';position:absolute;inset:0;background:rgba(10,14,26,0.28);transition:background .2s;}
+.media-card.video.has-thumb:hover::before{background:rgba(10,14,26,0.15);}
+.media-card.video .play-badge{z-index:1;}
+.media-card.video .type-tag,.media-card.video .label{z-index:1;}
 .video-modal-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,14,26,0.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:2rem;}
 .video-modal-overlay.open{display:flex;}
 .video-modal-box{position:relative;width:100%;max-width:900px;}
@@ -253,6 +258,11 @@ footer span{color:var(--accent-glow);}
   }
 
   document.querySelectorAll('.media-card.video').forEach(function(card){
+    var ytId = card.getAttribute('data-yt');
+    if(ytId){
+      card.classList.add('has-thumb');
+      card.style.backgroundImage = "url('https://img.youtube.com/vi/" + ytId + "/hqdefault.jpg')";
+    }
     card.addEventListener('click', function(){
       openVideo(card.getAttribute('data-yt'));
     });
