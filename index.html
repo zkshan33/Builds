@@ -53,15 +53,14 @@ header{position:relative;z-index:2;display:flex;align-items:center;justify-conte
 .category-head .count{font-size:0.78rem;color:var(--muted);font-family:var(--mono);margin-left:auto;}
 
 .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
-.media-grid-2{grid-template-columns:repeat(2,1fr);max-width:800px;}
+.media-grid-2{grid-template-columns:repeat(2,1fr);max-width:800px;margin:0 auto;}
 .media-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg, rgba(14,165,233,0.18), rgba(249,115,22,0.12));position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;}
 .media-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.3);}
 .media-card .icon{font-size:2rem;color:var(--accent-glow);opacity:0.85;}
 .media-card .play-badge{position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.12);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.45);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.05rem;}
-.media-card .label{position:absolute;bottom:0;left:0;right:0;padding:0.65rem 0.85rem;background:linear-gradient(to top, rgba(10,14,26,0.75), transparent);font-size:0.8rem;color:#fff;text-align:left;font-weight:500;}
-.media-card .type-tag{position:absolute;top:10px;right:10px;font-size:0.62rem;padding:0.25rem 0.55rem;border-radius:12px;background:rgba(10,14,26,0.55);color:#fff;text-transform:uppercase;letter-spacing:0.05em;}
+.media-card .label{display:none;}
+.media-card .type-tag{display:none;}
 .media-card.shot{aspect-ratio:1/1;background-size:cover;background-position:top right;background-repeat:no-repeat;}
-.media-card.shot .label{background:linear-gradient(to top, rgba(10,14,26,0.88), transparent);}
 
 footer{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.9rem;text-align:center;padding:1.8rem 1.5rem;color:var(--muted);font-size:0.8rem;border-top:1px solid var(--border);margin-top:1rem;}
 footer span{color:var(--accent-glow);}
@@ -85,11 +84,10 @@ footer span{color:var(--accent-glow);}
 
 /* VIDEO MODAL */
 .media-card.video{cursor:pointer;}
-.video-preview-frame{position:absolute;inset:0;width:100%;height:100%;border:none;pointer-events:none;z-index:0;}
-.media-card.video.has-preview::before{content:'';position:absolute;inset:0;background:rgba(10,14,26,0.22);transition:background .2s;z-index:0;}
-.media-card.video.has-preview:hover::before{background:rgba(10,14,26,0.1);}
+.media-card.video.has-thumb{background-size:cover;background-position:center;background-repeat:no-repeat;}
+.media-card.video.has-thumb::before{content:'';position:absolute;inset:0;background:rgba(10,14,26,0.28);transition:background .2s;z-index:0;}
+.media-card.video.has-thumb:hover::before{background:rgba(10,14,26,0.15);}
 .media-card.video .play-badge{z-index:1;}
-.media-card.video .type-tag,.media-card.video .label{z-index:1;}
 .video-modal-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,14,26,0.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:2rem;}
 .video-modal-overlay.open{display:flex;}
 .video-modal-box{position:relative;width:100%;max-width:900px;}
@@ -260,13 +258,8 @@ footer span{color:var(--accent-glow);}
   document.querySelectorAll('.media-card.video').forEach(function(card){
     var ytId = card.getAttribute('data-yt');
     if(ytId){
-      card.classList.add('has-preview');
-      var preview = document.createElement('iframe');
-      preview.className = 'video-preview-frame';
-      preview.src = 'https://www.youtube.com/embed/' + ytId + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + ytId + '&start=0&end=3&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&playsinline=1&disablekb=1';
-      preview.setAttribute('allow', 'autoplay; encrypted-media');
-      preview.setAttribute('title', 'Preview');
-      card.insertBefore(preview, card.firstChild);
+      card.classList.add('has-thumb');
+      card.style.backgroundImage = "url('https://img.youtube.com/vi/" + ytId + "/hqdefault.jpg')";
     }
     card.addEventListener('click', function(){
       openVideo(card.getAttribute('data-yt'));
